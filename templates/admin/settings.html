@@ -1,0 +1,14 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Site Basic Control | AI-Solutions{% endblock %}
+{% block heading %}Site Basic Control{% endblock %}
+{% block content %}
+<form class="admin-panel form-card wide" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Site Name<input name="site_name" value="{{ current_settings.site_name }}" required></label>
+    <label>Tagline<input name="tagline" value="{{ current_settings.tagline }}" required></label>
+    <label>Logo Filename<input name="logo_filename" value="{{ current_settings.logo_filename }}" required><small>Keep ai_solutions_logo.jpg unless you add another file inside static/images.</small></label>
+    <label>Time Zone<input name="timezone" value="{{ current_settings.timezone }}" required></label>
+    <label>Admin Recovery Email<input type="email" name="admin_recovery_email" value="{{ current_settings.admin_recovery_email }}" required><small>This is the registered email used by the forgot-password screen.</small></label>
+    <button class="btn primary" type="submit">Save Site Settings</button>
+</form>
+{% endblock %}

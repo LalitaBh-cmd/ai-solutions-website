@@ -1,0 +1,36 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Service Portfolio Management | AI-Solutions{% endblock %}
+{% block heading %}Service Portfolio Management{% endblock %}
+{% block content %}
+<section class="admin-grid two align-start">
+    <form class="admin-panel form-card" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <h2>Add service</h2>
+        <label>Icon Text<input name="icon" value="AI" maxlength="10"></label>
+        <label>Title<input name="title" required></label>
+        <label>Category<input name="category" required></label>
+        <label>Description<textarea name="description" rows="4" required></textarea></label>
+        <label>Features<textarea name="features" rows="6" required placeholder="One feature per line"></textarea></label>
+        <label class="check"><input type="checkbox" name="is_active" checked> Active</label>
+        <button class="btn primary" type="submit"><i class="fa-solid fa-plus"></i> Add Service</button>
+    </form>
+    <section class="admin-panel">
+        <h2>Existing services</h2>
+        <div class="stack">
+            {% for item in services %}
+                <article class="mini-admin-card">
+                    <strong><i class="{{ item.category|category_icon }}"></i> {{ item.title }}</strong>
+                    <span>{{ item.category }} &bull; {{ 'Active' if item.is_active else 'Hidden' }}</span>
+                    <div class="actions">
+                        <a class="icon-btn edit" href="{{ url_for('admin_service_edit', item_id=item.id) }}" title="Edit" aria-label="Edit {{ item.title }}"><i class="fa-solid fa-pen"></i></a>
+                        <form method="post" action="{{ url_for('admin_service_delete', item_id=item.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button class="icon-btn delete" title="Delete" aria-label="Delete {{ item.title }}" onclick="return confirm('Delete this service?')"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

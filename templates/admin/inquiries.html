@@ -1,0 +1,71 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Contact Form Management | AI-Solutions{% endblock %}
+{% block heading %}Contact Form Management{% endblock %}
+{% block content %}
+<section class="admin-panel">
+    <div class="section-head">
+        <h2>Customer enquiries</h2>
+        <div><a href="{{ url_for('admin_inquiries') }}">All</a> | <a href="{{ url_for('admin_inquiries', status='New') }}">New</a> | <a href="{{ url_for('admin_inquiries', status='Reviewed') }}">Reviewed</a></div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Name</th><th>Email</th><th>Company</th><th>Country</th><th>Job Title</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for item in inquiries %}
+                    <tr>
+                        <td>{{ item.created_at[:10] }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.email }}</td>
+                        <td>{{ item.company }}</td>
+                        <td>{{ item.country }}</td>
+                        <td>{{ item.job_title }}</td>
+                        <td><span class="pill">{{ item.status }}</span></td>
+                        <td class="actions">
+                            <button type="button" class="icon-btn view" title="View" aria-label="View enquiry from {{ item.name }}"
+                                data-view-trigger
+                                data-name="{{ item.name }}" data-email="{{ item.email }}" data-phone="{{ item.phone }}"
+                                data-company="{{ item.company }}" data-country="{{ item.country }}" data-job="{{ item.job_title }}"
+                                data-date="{{ item.created_at[:10] }}" data-status="{{ item.status }}" data-details="{{ item.job_details }}">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                            <form method="post" action="{{ url_for('admin_inquiry_status', item_id=item.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="status" value="{{ 'Reviewed' if item.status == 'New' else 'New' }}">
+                                <button type="submit" class="icon-btn toggle" title="{{ 'Mark Reviewed' if item.status == 'New' else 'Mark New' }}" aria-label="Toggle status for {{ item.name }}">
+                                    <i class="fa-solid fa-rotate"></i>
+                                </button>
+                            </form>
+                            <form method="post" action="{{ url_for('admin_inquiry_delete', item_id=item.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button class="icon-btn delete" type="submit" title="Delete" aria-label="Delete enquiry from {{ item.name }}" onclick="return confirm('Delete this enquiry?')">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="8">No enquiries found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="modal-overlay" data-view-modal>
+    <div class="modal-card">
+        <h3>Enquiry Details</h3>
+        <dl>
+            <dt>Date</dt><dd data-field="date"></dd>
+            <dt>Name</dt><dd data-field="name"></dd>
+            <dt>Email</dt><dd data-field="email"></dd>
+            <dt>Phone</dt><dd data-field="phone"></dd>
+            <dt>Company</dt><dd data-field="company"></dd>
+            <dt>Country</dt><dd data-field="country"></dd>
+            <dt>Job Title</dt><dd data-field="job"></dd>
+            <dt>Status</dt><dd data-field="status"></dd>
+            <dt>Details</dt><dd data-field="details"></dd>
+        </dl>
+        <button type="button" class="btn secondary modal-close-btn" data-view-close>Close</button>
+    </div>
+</div>
+{% endblock %}

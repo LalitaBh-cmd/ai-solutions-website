@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Portfolio | AI-Solutions{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <span class="eyebrow">Past Industry Solutions</span>
+    <h1>Portfolio highlights.</h1>
+    <p>These examples show how AI-Solutions can support different industry problems with AI-driven software prototypes.</p>
+</section>
+<section class="portfolio-list section">
+    {% for service in services %}
+        <article class="portfolio-item">
+            <div class="portfolio-icon"><i class="{{ service.category|category_icon }}"></i></div>
+            <div>
+                <span class="pill">{{ service.category }}</span>
+                <h2>{{ service.title }}</h2>
+                <p>{{ service.description }}</p>
+            </div>
+        </article>
+    {% endfor %}
+</section>
+<section class="section soft-bg">
+    <div class="section-head"><h2>Client testimonials</h2></div>
+    <div class="card-grid three">
+        {% for item in feedback_items %}
+            <article class="card quote-card">
+                <div class="stars" aria-label="{{ item.rating }} out of 5 stars">
+                    {% for _ in range(item.rating) %}<i class="fa-solid fa-star"></i>{% endfor %}
+                    {% for _ in range(5 - item.rating) %}<i class="fa-regular fa-star"></i>{% endfor %}
+                </div>
+                <p>"{{ item.comment }}"</p>
+                <strong>{{ item.name }}</strong>
+                <span>{{ item.company }}</span>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Services | AI-Solutions{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <span class="eyebrow">Service Portfolio</span>
+    <h1>AI solutions for service-led organisations.</h1>
+    <p>Explore AI-powered products designed for healthcare, retail, education, logistics and security teams.</p>
+</section>
+<section class="section card-grid two">
+    {% for service in services %}
+        <article class="card service-card large">
+            <span class="icon"><i class="{{ service.category|category_icon }}"></i></span>
+            <span class="pill">{{ service.category }}</span>
+            <h2>{{ service.title }}</h2>
+            <p>{{ service.description }}</p>
+            <ul>
+                {% for feature in service.features|features %}
+                    <li>{{ feature }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

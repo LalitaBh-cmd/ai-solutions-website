@@ -1,0 +1,35 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Events Timeline Management | AI-Solutions{% endblock %}
+{% block heading %}Events Timeline Management{% endblock %}
+{% block content %}
+<section class="admin-grid two align-start">
+    <form class="admin-panel form-card" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <h2>Add event</h2>
+        <label>Title<input name="title" required></label>
+        <label>Date<input type="date" name="event_date" required></label>
+        <label>Location<input name="location" required></label>
+        <label>Status<select name="status"><option>Upcoming</option><option>Completed</option></select></label>
+        <label>Description<textarea name="description" rows="5" required></textarea></label>
+        <button class="btn primary" type="submit"><i class="fa-solid fa-plus"></i> Add Event</button>
+    </form>
+    <section class="admin-panel">
+        <h2>Existing events</h2>
+        <div class="stack">
+            {% for item in events %}
+                <article class="mini-admin-card">
+                    <strong>{{ item.title }}</strong>
+                    <span>{{ item.event_date|datepretty }} &bull; {{ item.location }} &bull; {{ item.status }}</span>
+                    <div class="actions">
+                        <a class="icon-btn edit" href="{{ url_for('admin_event_edit', item_id=item.id) }}" title="Edit" aria-label="Edit {{ item.title }}"><i class="fa-solid fa-pen"></i></a>
+                        <form method="post" action="{{ url_for('admin_event_delete', item_id=item.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button class="icon-btn delete" title="Delete" aria-label="Delete {{ item.title }}" onclick="return confirm('Delete this event?')"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

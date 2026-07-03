@@ -1,0 +1,15 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Edit Service | AI-Solutions{% endblock %}
+{% block heading %}Edit Service{% endblock %}
+{% block content %}
+<form class="admin-panel form-card wide" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Icon<input name="icon" value="{{ service.icon }}" maxlength="10"></label>
+    <label>Title<input name="title" value="{{ service.title }}" required></label>
+    <label>Category<input name="category" value="{{ service.category }}" required></label>
+    <label>Description<textarea name="description" rows="4" required>{{ service.description }}</textarea></label>
+    <label>Features<textarea name="features" rows="8" required>{{ service.features }}</textarea></label>
+    <label class="check"><input type="checkbox" name="is_active" {% if service.is_active %}checked{% endif %}> Active</label>
+    <button class="btn primary" type="submit">Update Service</button>
+</form>
+{% endblock %}

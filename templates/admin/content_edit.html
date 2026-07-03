@@ -1,0 +1,20 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Edit Content | AI-Solutions{% endblock %}
+{% block heading %}Edit Content{% endblock %}
+{% block content %}
+<form class="admin-panel form-card wide" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Title<input name="title" value="{{ content.title }}" required></label>
+    <label>Type<select name="content_type"><option {% if content.content_type == 'Blog' %}selected{% endif %}>Blog</option><option {% if content.content_type == 'Gallery' %}selected{% endif %}>Gallery</option></select></label>
+    {% if content.image_url|is_uploaded_image %}
+        <div class="admin-image-preview">
+            <img src="{{ url_for('static', filename=content.image_url) }}" alt="{{ content.title }}">
+        </div>
+    {% endif %}
+    <label>Replace Image from Device<input type="file" name="image_file" accept="image/png,image/jpeg,image/webp,image/gif"><small>Optional. Upload a new JPG, PNG, WebP or GIF up to 5 MB.</small></label>
+    <label>Image Placeholder / URL<input name="image_url" value="{{ content.image_url }}"><small>Keep the current uploaded path, or use a placeholder such as gradient:blue.</small></label>
+    <label>Published Date<input type="date" name="published_date" value="{{ content.published_date }}" required></label>
+    <label>Body<textarea name="body" rows="8" required>{{ content.body }}</textarea></label>
+    <button class="btn primary" type="submit">Update Content</button>
+</form>
+{% endblock %}

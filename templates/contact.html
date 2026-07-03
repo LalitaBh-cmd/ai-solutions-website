@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Contact | AI-Solutions{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <span class="eyebrow">Get in Touch</span>
+    <h1>Send your job requirements.</h1>
+    <p>Tell us about your project and our Sunderland-based team will get back to you within one working day.</p>
+</section>
+
+<section class="split-section align-start">
+    <form class="form-card wide" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="form-grid">
+            <label>Full Name<input name="name" placeholder="e.g. Jane Smith" required></label>
+            <label>Email Address<input type="email" name="email" placeholder="e.g. jane@company.co.uk" required></label>
+            <label>Phone Number<input name="phone" placeholder="e.g. +44 191 500 1234" required></label>
+            <label>Company Name<input name="company" placeholder="e.g. Acme Ltd" required></label>
+            <label>Country<input name="country" placeholder="e.g. United Kingdom" required></label>
+            <label>Job Title<input name="job_title" placeholder="e.g. IT Director" required></label>
+        </div>
+        <label>Job Details
+            <textarea name="job_details" rows="6" required placeholder="Describe the AI solution, virtual assistant or software support you need..."></textarea>
+        </label>
+        <button class="btn primary" type="submit">
+            <i class="fa-solid fa-paper-plane"></i> Submit Enquiry
+        </button>
+    </form>
+
+    <aside class="contact-card">
+        <h2><i class="fa-solid fa-headset"></i> What happens next?</h2>
+        <div class="contact-step">
+            <span class="step-num">1</span>
+            <p>Your enquiry is saved securely in our UK-based system.</p>
+        </div>
+        <div class="contact-step">
+            <span class="step-num">2</span>
+            <p>Our Sunderland team reviews it within one working day.</p>
+        </div>
+        <div class="contact-step">
+            <span class="step-num">3</span>
+            <p>We will contact you to discuss your needs and next steps.</p>
+        </div>
+
+        <h3><i class="fa-solid fa-location-dot"></i> Our Office</h3>
+        <p><strong>AI-Solutions Ltd</strong><br>
+           The Beam, Plater Way<br>
+           Sunderland, SR1 3AD<br>
+           United Kingdom</p>
+
+        <h3><i class="fa-solid fa-phone"></i> Phone</h3>
+        <p><a href="tel:+441915001234">+44 (0)191 500 1234</a><br>
+           Monday to Friday, 09:00-17:30 GMT</p>
+
+        <h3><i class="fa-solid fa-envelope"></i> Email</h3>
+        <p><a href="mailto:support@ai-solutions.co.uk">support@ai-solutions.co.uk</a></p>
+
+        <a class="btn outline" href="{{ url_for('events') }}">
+            <i class="fa-solid fa-calendar-days"></i> View Upcoming Events
+        </a>
+    </aside>
+</section>
+{% endblock %}

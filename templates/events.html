@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Events | AI-Solutions{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <span class="eyebrow">Events Timeline</span>
+    <h1>Upcoming and past promotional events</h1>
+    <p>View technical demonstrations, promotional events and AI solution showcase sessions.</p>
+</section>
+<section class="section timeline">
+    {% for event in events %}
+        <article>
+            <time>{{ event.event_date|datepretty }}</time>
+            <span class="pill">{{ event.status }}</span>
+            <h2>{{ event.title }}</h2>
+            <p><strong>Location:</strong> {{ event.location }}</p>
+            <p>{{ event.description }}</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

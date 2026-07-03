@@ -1,0 +1,14 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Edit Event | AI-Solutions{% endblock %}
+{% block heading %}Edit Event{% endblock %}
+{% block content %}
+<form class="admin-panel form-card wide" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Title<input name="title" value="{{ event.title }}" required></label>
+    <label>Date<input type="date" name="event_date" value="{{ event.event_date }}" required></label>
+    <label>Location<input name="location" value="{{ event.location }}" required></label>
+    <label>Status<select name="status"><option {% if event.status == 'Upcoming' %}selected{% endif %}>Upcoming</option><option {% if event.status == 'Completed' %}selected{% endif %}>Completed</option></select></label>
+    <label>Description<textarea name="description" rows="6" required>{{ event.description }}</textarea></label>
+    <button class="btn primary" type="submit">Update Event</button>
+</form>
+{% endblock %}

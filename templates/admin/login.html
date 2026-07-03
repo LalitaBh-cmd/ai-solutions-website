@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Login | AI-Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="login-page">
+    <main class="login-card">
+        <img src="{{ url_for('static', filename='images/' ~ settings.logo_filename) }}" alt="AI-Solutions logo">
+        <h1>Admin Login</h1>
+        <p>Authorised staff only.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if show_forgot and show_reset_verify %}
+        <form method="post" id="reset-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="action" value="reset_password">
+            <label><i class="fa-solid fa-shield-halved"></i> Verification Code
+                <input name="reset_code" inputmode="numeric" placeholder="Enter the 6-digit code" required>
+            </label>
+            <label><i class="fa-solid fa-lock"></i> New Password
+                <input type="password" name="new_password" autocomplete="new-password" required minlength="8">
+            </label>
+            <label><i class="fa-solid fa-lock"></i> Confirm New Password
+                <input type="password" name="confirm_password" autocomplete="new-password" required minlength="8">
+            </label>
+            <button class="btn primary full" type="submit"><i class="fa-solid fa-key"></i> Reset Password</button>
+        </form>
+        <p class="hint"><i class="fa-solid fa-circle-info"></i> Demo mode shows the verification code on this page because no email server is connected.</p>
+        <p style="text-align:center;margin-top:1rem;">
+            <a href="{{ url_for('admin_login') }}" style="color:var(--blue-2);font-weight:700;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Login
+            </a>
+        </p>
+        {% elif show_forgot %}
+        <!-- Forgot Password form -->
+        <form method="post" id="forgot-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="action" value="forgot">
+            <p class="hint"><i class="fa-solid fa-circle-info"></i> Use the recovery email saved in Admin Settings. Default: admin@ai-solutions.co.uk</p>
+            <label><i class="fa-solid fa-envelope"></i> Registered Recovery Email
+                <input type="email" name="reset_email" placeholder="admin@ai-solutions.co.uk" required>
+            </label>
+            <button class="btn primary full" type="submit"><i class="fa-solid fa-paper-plane"></i> Get Verification Code</button>
+        </form>
+        <p style="text-align:center;margin-top:1rem;">
+            <a href="{{ url_for('admin_login') }}" style="color:var(--blue-2);font-weight:700;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Login
+            </a>
+        </p>
+        {% else %}
+        <!-- Normal login form -->
+        <form method="post" id="login-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="action" value="login">
+            <label><i class="fa-solid fa-user"></i> Username
+                <input name="username" autocomplete="username" required>
+            </label>
+            <label><i class="fa-solid fa-lock"></i> Password
+                <input type="password" name="password" autocomplete="current-password" required>
+                <button type="button" class="pw-toggle" onclick="togglePw(this)" aria-label="Show/hide password">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </label>
+            <button class="btn primary full" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+        </form>
+        <p class="hint"><i class="fa-solid fa-circle-info"></i> Demo login: admin / admin123</p>
+        <p style="text-align:center;margin-top:.5rem;">
+            <a href="{{ url_for('admin_login') }}?forgot=1" class="forgot-link">
+                <i class="fa-solid fa-key"></i> Forgot your password?
+            </a>
+        </p>
+        {% endif %}
+
+        <hr style="margin:1.2rem 0;border-color:rgba(46,134,222,.12);">
+        <a href="{{ url_for('index') }}" style="display:block;text-align:center;color:var(--muted);">
+            <i class="fa-solid fa-arrow-left"></i> Back to website
+        </a>
+    </main>
+
+    <script>
+    function togglePw(btn) {
+        const input = btn.previousElementSibling;
+        const icon = btn.querySelector('i');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.className = 'fa-solid fa-eye-slash';
+        } else {
+            input.type = 'password';
+            icon.className = 'fa-solid fa-eye';
+        }
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Photo &amp; Blogs Management | AI-Solutions{% endblock %}
+{% block heading %}Photo & Blogs Management{% endblock %}
+{% block content %}
+<section class="admin-grid two align-start">
+    <form class="admin-panel form-card" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <h2>Add blog/gallery item</h2>
+        <label>Title<input name="title" required></label>
+        <label>Type<select name="content_type"><option>Blog</option><option>Gallery</option></select></label>
+        <label>Upload Image from Device<input type="file" name="image_file" accept="image/png,image/jpeg,image/webp,image/gif"><small>Optional. Upload JPG, PNG, WebP or GIF up to 5 MB.</small></label>
+        <label>Image Placeholder / URL<input name="image_url" value="gradient:blue"><small>Used only when no image is uploaded. Examples: gradient:blue, gradient:cyan.</small></label>
+        <label>Published Date<input type="date" name="published_date" required></label>
+        <label>Body<textarea name="body" rows="6" required></textarea></label>
+        <button class="btn primary" type="submit"><i class="fa-solid fa-plus"></i> Add Content</button>
+    </form>
+    <section class="admin-panel">
+        <h2>Existing content</h2>
+        <div class="stack">
+            {% for item in contents %}
+                <article class="mini-admin-card">
+                    <strong>{{ item.title }}</strong>
+                    <span>{{ item.content_type }} &bull; {{ item.published_date|datepretty }}</span>
+                    {% if item.image_url|is_uploaded_image %}
+                        <small><i class="fa-solid fa-image"></i> Uploaded image: {{ item.image_url }}</small>
+                    {% else %}
+                        <small><i class="fa-solid fa-palette"></i> Placeholder: {{ item.image_url }}</small>
+                    {% endif %}
+                    <div class="actions">
+                        <a class="icon-btn edit" href="{{ url_for('admin_content_edit', item_id=item.id) }}" title="Edit" aria-label="Edit {{ item.title }}"><i class="fa-solid fa-pen"></i></a>
+                        <form method="post" action="{{ url_for('admin_content_delete', item_id=item.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                            <button class="icon-btn delete" title="Delete" aria-label="Delete {{ item.title }}" onclick="return confirm('Delete this content?')"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+</section>
+{% endblock %}

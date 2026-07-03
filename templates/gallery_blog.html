@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Gallery &amp; Blog | AI-Solutions{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <span class="eyebrow">Gallery &amp; Blog</span>
+    <h1>Promotional articles and event gallery.</h1>
+    <p>Read company articles and view gallery cards for promotional activities, AI workshops and service showcases.</p>
+</section>
+<section class="section card-grid two">
+    {% for item in contents %}
+        <article class="card content-card">
+            {% if item.image_url|is_uploaded_image %}
+                <img class="content-image" src="{{ url_for('static', filename=item.image_url) }}" alt="{{ item.title }}">
+            {% else %}
+                <div class="image-placeholder {{ item.image_url|replace(':', '-') }}">{{ item.content_type }}</div>
+            {% endif %}
+            <span class="pill">{{ item.content_type }} | {{ item.published_date|datepretty }}</span>
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.body }}</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Feedback | AI-Solutions{% endblock %}
+{% block content %}
+<section class="page-hero compact">
+    <span class="eyebrow">Customer Ratings &amp; Feedback</span>
+    <h1>Customer satisfaction evidence.</h1>
+    <p>Visitors can read customer feedback and submit a simple rating for AI-Solutions.</p>
+</section>
+<section class="split-section align-start">
+    <form class="form-card" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <h2>Submit feedback</h2>
+        <label>Name<input name="name" required></label>
+        <label>Company<input name="company" required></label>
+        <label>Rating<select name="rating" required><option value="">Choose rating</option><option value="5">5 - Excellent</option><option value="4">4 - Very Good</option><option value="3">3 - Good</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select></label>
+        <label>Comment<textarea name="comment" rows="5" required></textarea></label>
+        <button class="btn primary" type="submit"><i class="fa-solid fa-star"></i> Submit Feedback</button>
+    </form>
+    <div class="stack">
+        {% for item in feedback_items %}
+            <article class="card quote-card">
+                <div class="stars" aria-label="{{ item.rating }} out of 5 stars">
+                    {% for _ in range(item.rating) %}<i class="fa-solid fa-star"></i>{% endfor %}
+                    {% for _ in range(5 - item.rating) %}<i class="fa-regular fa-star"></i>{% endfor %}
+                </div>
+                <p>"{{ item.comment }}"</p>
+                <strong>{{ item.name }}</strong>
+                <span>{{ item.company }}</span>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

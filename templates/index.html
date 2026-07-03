@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Home | AI-Solutions{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">AI-powered software solutions</span>
+        <h1>Automate work, support teams and turn data into decisions.</h1>
+        <p>AI-Solutions helps organisations build practical AI assistants, analytics dashboards and automation prototypes from our Sunderland base.</p>
+        <div class="hero-actions">
+            <a class="btn primary" href="{{ url_for('contact') }}"><i class="fa-solid fa-paper-plane"></i> Send Job Requirements</a>
+            <a class="btn secondary" href="{{ url_for('services') }}"><i class="fa-solid fa-layer-group"></i> View Solutions</a>
+        </div>
+        <div class="mini-grid">
+            <span>Automate</span><span>Analyse</span><span>Assist</span>
+        </div>
+    </div>
+    <div class="hero-visual" aria-label="AI automation illustration">
+        <img src="{{ url_for('static', filename='images/ai-automation-hero.png') }}" alt="Robotic AI automation platform">
+        <div class="hero-chip">
+            <strong>24/7</strong>
+            <span>AI support layer</span>
+        </div>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article><strong>{{ stats.solutions }}</strong><span>AI solutions</span></article>
+    <article><strong>{{ stats.events }}</strong><span>Events listed</span></article>
+    <article><strong>{{ stats.rating }}</strong><span>Average rating</span></article>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Featured Services</span>
+            <h2>Provided software solutions</h2>
+        </div>
+        <a href="{{ url_for('services') }}">View all</a>
+    </div>
+    <div class="card-grid three">
+        {% for service in services %}
+            <article class="card service-card">
+                <span class="icon"><i class="{{ service.category|category_icon }}"></i></span>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="split-section soft-bg">
+    <div>
+        <span class="eyebrow">Upcoming Events</span>
+        <h2>Events timeline</h2>
+        <p>Customers can view upcoming promotional events, webinars and technical solution demonstrations.</p>
+        <a class="btn secondary" href="{{ url_for('events') }}"><i class="fa-solid fa-calendar-days"></i> Open timeline</a>
+    </div>
+    <div class="timeline small">
+        {% for event in events %}
+            <article>
+                <time>{{ event.event_date|datepretty }}</time>
+                <h3>{{ event.title }}</h3>
+                <p>{{ event.location }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">Customer Voice</span>
+            <h2>Ratings and feedback</h2>
+        </div>
+        <a href="{{ url_for('feedback') }}">Add feedback</a>
+    </div>
+    <div class="card-grid three">
+        {% for item in feedback_items %}
+            <article class="card quote-card">
+                <div class="stars" aria-label="{{ item.rating }} out of 5 stars">
+                    {% for _ in range(item.rating) %}<i class="fa-solid fa-star"></i>{% endfor %}
+                    {% for _ in range(5 - item.rating) %}<i class="fa-regular fa-star"></i>{% endfor %}
+                </div>
+                <p>"{{ item.comment }}"</p>
+                <strong>{{ item.name }}</strong>
+                <span>{{ item.company }}</span>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

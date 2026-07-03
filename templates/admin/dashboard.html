@@ -1,0 +1,115 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Analytical Dashboard | AI-Solutions{% endblock %}
+{% block heading %}Analytical Dashboard{% endblock %}
+{% block content %}
+<section class="admin-stats">
+    <article><span>Total Enquiries</span><strong>{{ stats.inquiries }}</strong></article>
+    <article><span>New Enquiries</span><strong>{{ stats.new_inquiries }}</strong></article>
+    <article><span>Services</span><strong>{{ stats.services }}</strong></article>
+    <article><span>Events</span><strong>{{ stats.events }}</strong></article>
+    <article><span>Feedback</span><strong>{{ stats.feedback }}</strong></article>
+    <article><span>Average Rating</span><strong>{{ stats.avg_rating }}</strong></article>
+</section>
+
+<section class="chart-grid">
+    <article class="admin-panel chart-card">
+        <h2>Customer Enquiries</h2>
+        <div class="chart-canvas-wrap"><canvas id="chartInquiryStatus"></canvas></div>
+    </article>
+    <article class="admin-panel chart-card">
+        <h2>Service Interest Categories</h2>
+        <div class="chart-canvas-wrap"><canvas id="chartServices"></canvas></div>
+    </article>
+    <article class="admin-panel chart-card">
+        <h2>Completed vs Pending Tasks</h2>
+        <div class="chart-canvas-wrap"><canvas id="chartTasks"></canvas></div>
+    </article>
+    <article class="admin-panel chart-card">
+        <h2>Enquiries by Country</h2>
+        <div class="chart-canvas-wrap"><canvas id="chartCountry"></canvas></div>
+    </article>
+    <article class="admin-panel chart-card">
+        <h2>Enquiries by Job Title</h2>
+        <div class="chart-canvas-wrap"><canvas id="chartJob"></canvas></div>
+    </article>
+    <article class="admin-panel chart-card">
+        <h2>Feedback Rating Distribution</h2>
+        <div class="chart-canvas-wrap"><canvas id="chartRatings"></canvas></div>
+    </article>
+</section>
+
+<section class="admin-panel">
+    <div class="section-head"><h2>Recent Enquiries</h2><a href="{{ url_for('admin_inquiries') }}">View all</a></div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Name</th><th>Company</th><th>Country</th><th>Job Title</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for item in recent %}
+                    <tr><td>{{ item.name }}</td><td>{{ item.company }}</td><td>{{ item.country }}</td><td>{{ item.job_title }}</td><td><span class="pill">{{ item.status }}</span></td></tr>
+                {% else %}
+                    <tr><td colspan="5">No contact enquiries submitted yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+const AI_COLORS = ['#00e0ff', '#7b5cff', '#ff5cc8', '#2E86DE', '#1B4F72', '#44e08a', '#f5b700'];
+const chartsData = {{ charts | tojson }};
+
+function makePie(canvasId, labels, data) {
+    const el = document.getElementById(canvasId);
+    if (!el) return;
+    const values = data.map((value) => Number(value) || 0);
+    const total = values.reduce((sum, value) => sum + value, 0);
+    if (!labels.length || total === 0) {
+        el.parentElement.innerHTML = '<p>No data yet.</p>';
+        return;
+    }
+    const size = 220;
+    const pixelRatio = window.devicePixelRatio || 1;
+    el.width = size * pixelRatio;
+    el.height = size * pixelRatio;
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+
+    const ctx = el.getContext('2d');
+    ctx.scale(pixelRatio, pixelRatio);
+    ctx.clearRect(0, 0, size, size);
+
+    let startAngle = -Math.PI / 2;
+    values.forEach((value, index) => {
+        const slice = (value / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(size / 2, size / 2);
+        ctx.arc(size / 2, size / 2, 88, startAngle, startAngle + slice);
+        ctx.closePath();
+        ctx.fillStyle = AI_COLORS[index % AI_COLORS.length];
+        ctx.fill();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        startAngle += slice;
+    });
+
+    const oldLegend = el.parentElement.querySelector('.chart-legend');
+    if (oldLegend) oldLegend.remove();
+    const legend = document.createElement('div');
+    legend.className = 'chart-legend';
+    labels.forEach((label, index) => {
+        const item = document.createElement('span');
+        item.innerHTML = `<i style="background:${AI_COLORS[index % AI_COLORS.length]}"></i>${label}: ${values[index]}`;
+        legend.appendChild(item);
+    });
+    el.parentElement.appendChild(legend);
+}
+
+makePie('chartCountry', chartsData.by_country.labels, chartsData.by_country.data);
+makePie('chartJob', chartsData.by_job.labels, chartsData.by_job.data);
+makePie('chartInquiryStatus', chartsData.inquiry_status.labels, chartsData.inquiry_status.data);
+makePie('chartServices', chartsData.services_category.labels, chartsData.services_category.data);
+makePie('chartTasks', chartsData.tasks_status.labels, chartsData.tasks_status.data);
+makePie('chartRatings', chartsData.rating_distribution.labels, chartsData.rating_distribution.data);
+</script>
+{% endblock %}

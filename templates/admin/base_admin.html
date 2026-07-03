@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Admin | AI-Solutions{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="admin-body">
+    <aside class="admin-sidebar">
+        <a class="admin-brand" href="{{ url_for('admin_dashboard') }}">
+            <img src="{{ url_for('static', filename='images/' ~ settings.logo_filename) }}" alt="AI-Solutions logo">
+            <span>AI Admin</span>
+        </a>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' }}" {% if request.endpoint == 'admin_dashboard' %}aria-current="page"{% endif %}><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+            <a href="{{ url_for('admin_inquiries') }}" class="{{ 'active' if request.endpoint == 'admin_inquiries' }}" {% if request.endpoint == 'admin_inquiries' %}aria-current="page"{% endif %}><i class="fa-solid fa-inbox"></i> Enquiries</a>
+            <a href="{{ url_for('admin_services') }}" class="{{ 'active' if request.endpoint in ['admin_services', 'admin_service_edit'] }}" {% if request.endpoint in ['admin_services', 'admin_service_edit'] %}aria-current="page"{% endif %}><i class="fa-solid fa-layer-group"></i> Services</a>
+            <a href="{{ url_for('admin_events') }}" class="{{ 'active' if request.endpoint in ['admin_events', 'admin_event_edit'] }}" {% if request.endpoint in ['admin_events', 'admin_event_edit'] %}aria-current="page"{% endif %}><i class="fa-solid fa-calendar-days"></i> Events</a>
+            <a href="{{ url_for('admin_content') }}" class="{{ 'active' if request.endpoint in ['admin_content', 'admin_content_edit'] }}" {% if request.endpoint in ['admin_content', 'admin_content_edit'] %}aria-current="page"{% endif %}><i class="fa-solid fa-newspaper"></i> Content</a>
+            <a href="{{ url_for('admin_feedback') }}" class="{{ 'active' if request.endpoint == 'admin_feedback' }}" {% if request.endpoint == 'admin_feedback' %}aria-current="page"{% endif %}><i class="fa-solid fa-star"></i> Feedback</a>
+            <a href="{{ url_for('admin_settings') }}" class="{{ 'active' if request.endpoint == 'admin_settings' }}" {% if request.endpoint == 'admin_settings' %}aria-current="page"{% endif %}><i class="fa-solid fa-sliders"></i> Settings</a>
+            <a href="{{ url_for('admin_password') }}" class="{{ 'active' if request.endpoint == 'admin_password' }}" {% if request.endpoint == 'admin_password' %}aria-current="page"{% endif %}><i class="fa-solid fa-key"></i> Password</a>
+        </nav>
+        <div class="admin-sidebar-footer">
+            <a href="{{ url_for('index') }}"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Website</a>
+            <a href="{{ url_for('admin_logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <button class="admin-menu-btn" type="button" data-admin-menu aria-label="Toggle admin menu"><i class="fa-solid fa-bars"></i></button>
+            <div>
+                <span class="eyebrow">Logged in as {{ session.admin_username }}</span>
+                <h1>{% block heading %}Admin Panel{% endblock %}</h1>
+            </div>
+            <div class="admin-tools" aria-label="Admin quick tools">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-solid fa-bell"></i>
+                <i class="fa-solid fa-envelope"></i>
+                <span>{{ session.admin_username[:1]|upper }}</span>
+            </div>
+        </header>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-wrap admin-flash" aria-live="polite">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+        <footer class="admin-footer">
+            &copy; {{ current_year }} AI-Solutions Ltd, Sunderland, UK.
+        </footer>
+    </main>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Feedback Management | AI-Solutions{% endblock %}
+{% block heading %}Feedback Management{% endblock %}
+{% block content %}
+<section class="admin-panel">
+    <h2>Customer feedback and ratings</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Name</th><th>Company</th><th>Rating</th><th>Comment</th><th>Approved</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for item in feedback_items %}
+                    <tr>
+                        <td>{{ item.created_at[:10] }}</td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.company }}</td>
+                        <td>{{ item.rating }}/5</td>
+                        <td>{{ item.comment }}</td>
+                        <td>{{ 'Yes' if item.approved else 'No' }}</td>
+                        <td class="actions">
+                            <form method="post" action="{{ url_for('admin_feedback_approval', item_id=item.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <input type="hidden" name="approved" value="{{ 0 if item.approved else 1 }}">
+                                {% if item.approved %}
+                                    <button class="icon-btn toggle" title="Hide" aria-label="Hide feedback from {{ item.name }}"><i class="fa-solid fa-eye-slash"></i></button>
+                                {% else %}
+                                    <button class="icon-btn approve" title="Approve" aria-label="Approve feedback from {{ item.name }}"><i class="fa-solid fa-check"></i></button>
+                                {% endif %}
+                            </form>
+                            <form method="post" action="{{ url_for('admin_feedback_delete', item_id=item.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button class="icon-btn delete" title="Delete" aria-label="Delete feedback from {{ item.name }}" onclick="return confirm('Delete this feedback?')"><i class="fa-solid fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7">No feedback found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI-Solutions - AI-powered software solutions based in Sunderland, UK.">
+    <title>{% block title %}AI-Solutions{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="ai-bg-layer" aria-hidden="true">
+        <span class="ai-orb orb-1"></span>
+        <span class="ai-orb orb-2"></span>
+        <span class="ai-orb orb-3"></span>
+        <span class="ai-grid"></span>
+    </div>
+
+    <div class="page-wrapper">
+        <div class="announcement-bar">Sunderland-based AI automation for growing UK organisations</div>
+        <header class="site-header">
+            <a class="brand" href="{{ url_for('index') }}" aria-label="AI-Solutions home">
+                <img src="{{ url_for('static', filename='images/' ~ settings.logo_filename) }}" alt="AI-Solutions logo">
+                <span>{{ settings.site_name }}</span>
+            </a>
+            <button class="nav-toggle" aria-label="Open navigation" data-nav-toggle><i class="fa-solid fa-bars"></i></button>
+            <nav class="main-nav" data-nav>
+                <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Home</a>
+                <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About</a>
+                <a href="{{ url_for('services') }}" class="{{ 'active' if request.endpoint == 'services' }}" {% if request.endpoint == 'services' %}aria-current="page"{% endif %}>Services</a>
+                <a href="{{ url_for('portfolio') }}" class="{{ 'active' if request.endpoint == 'portfolio' }}" {% if request.endpoint == 'portfolio' %}aria-current="page"{% endif %}>Portfolio</a>
+                <a href="{{ url_for('events') }}" class="{{ 'active' if request.endpoint == 'events' }}" {% if request.endpoint == 'events' %}aria-current="page"{% endif %}>Events</a>
+                <a href="{{ url_for('gallery_blog') }}" class="{{ 'active' if request.endpoint == 'gallery_blog' }}" {% if request.endpoint == 'gallery_blog' %}aria-current="page"{% endif %}>Gallery &amp; Blog</a>
+                <a href="{{ url_for('feedback') }}" class="{{ 'active' if request.endpoint == 'feedback' }}" {% if request.endpoint == 'feedback' %}aria-current="page"{% endif %}>Feedback</a>
+                <a href="{{ url_for('contact') }}" class="nav-button {{ 'active' if request.endpoint == 'contact' }}" {% if request.endpoint == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <section class="flash-wrap" aria-live="polite">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </section>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer">
+            <div class="footer-wave" aria-hidden="true"></div>
+            <div class="footer-inner">
+                <section class="footer-brand" aria-label="Company summary">
+                    <a class="footer-logo" href="{{ url_for('index') }}" aria-label="AI-Solutions home">
+                        <img src="{{ url_for('static', filename='images/' ~ settings.logo_filename) }}" alt="">
+                        <span>{{ settings.site_name }}</span>
+                    </a>
+                    <p>{{ settings.tagline }} Practical AI software, automation and analytics for growing organisations.</p>
+                    <div class="footer-socials" aria-label="Social links">
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </section>
+
+                <nav class="footer-column" aria-label="Company pages">
+                    <h2>Company</h2>
+                    <a href="{{ url_for('about') }}">About</a>
+                    <a href="{{ url_for('portfolio') }}">Portfolio</a>
+                    <a href="{{ url_for('events') }}">Events</a>
+                    <a href="{{ url_for('gallery_blog') }}">Gallery &amp; Blog</a>
+                    <a href="{{ url_for('feedback') }}">Feedback</a>
+                </nav>
+
+                <nav class="footer-column" aria-label="Solutions">
+                    <h2>Solutions</h2>
+                    <a href="{{ url_for('services') }}">AI Assistants</a>
+                    <a href="{{ url_for('services') }}">Automation</a>
+                    <a href="{{ url_for('services') }}">Analytics Dashboards</a>
+                    <a href="{{ url_for('services') }}">Healthcare AI</a>
+                    <a href="{{ url_for('services') }}">Retail Intelligence</a>
+                </nav>
+
+                <section class="footer-column footer-contact" aria-label="Contact details">
+                    <h2>Contact</h2>
+                    <address>
+                        <a href="{{ url_for('contact') }}"><i class="fa-solid fa-location-dot"></i><span>The Beam, Plater Way, Sunderland, SR1 3AD, UK</span></a>
+                        <a href="tel:+441915001234"><i class="fa-solid fa-phone"></i><span>+44 (0)191 500 1234</span></a>
+                        <a href="mailto:support@ai-solutions.co.uk"><i class="fa-solid fa-envelope"></i><span>support@ai-solutions.co.uk</span></a>
+                    </address>
+                    <a class="footer-cta" href="{{ url_for('contact') }}"><i class="fa-solid fa-paper-plane"></i> Send requirements</a>
+                </section>
+
+                <div class="footer-bottom">
+                    <span>&copy; {{ current_year }} AI-Solutions Ltd. All rights reserved.</span>
+                    <nav aria-label="Legal links">
+                        <a href="{{ url_for('contact') }}">Support</a>
+                    </nav>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <button class="chat-launch" data-chat-open aria-label="Open virtual assistant">
+        <span class="chat-launch-pulse"></span>
+        <span class="chat-launch-icon"><i class="fa-solid fa-robot"></i></span>
+    </button>
+
+    <aside class="chat-panel" data-chat-panel aria-label="AI virtual assistant">
+        <div class="chat-head">
+            <div class="chat-head-info">
+                <span class="chat-avatar"><i class="fa-solid fa-robot"></i></span>
+                <div>
+                    <strong>AI-Solutions Assistant</strong>
+                    <small class="chat-status"><span class="dot"></span> Smart support online</small>
+                </div>
+            </div>
+            <button data-chat-close aria-label="Close virtual assistant"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chat-capabilities" aria-label="Assistant capabilities">
+            <span><i class="fa-solid fa-database"></i> Website data</span>
+            <span><i class="fa-solid fa-wand-magic-sparkles"></i> Writing</span>
+            <span><i class="fa-solid fa-calculator"></i> Maths</span>
+        </div>
+        <div class="chat-body" data-chat-body>
+            <p class="bot">Hello! I'm the AI-Solutions virtual assistant. Ask me <strong>anything</strong> about services, pricing, events, contact details, coding, writing, study help, planning, calculations or general AI questions.</p>
+        </div>
+        <div class="chat-tools" aria-label="Assistant shortcuts">
+            <button type="button" data-chat-prompt="What AI-Solutions services do you provide?">Services</button>
+            <button type="button" data-chat-prompt="Help me write a short project proposal">Writing</button>
+            <button type="button" data-chat-prompt="Create a simple AI project plan">Planning</button>
+            <button type="button" data-chat-prompt="Calculate 1250 + 18%">Math</button>
+            <button type="button" data-chat-prompt="How do I contact AI-Solutions?">Contact</button>
+            <button type="button" data-chat-prompt="Explain AI automation in simple words">Explain</button>
+        </div>
+        <div class="chat-typing" data-chat-typing hidden><span></span><span></span><span></span></div>
+        <form class="chat-form" data-chat-form>
+            <input type="text" name="message" placeholder="Ask me anything..." autocomplete="off" required>
+            <button type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </aside>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
